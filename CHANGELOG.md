@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0 (2026-12-19)
 
 - In development, the browser's console warns of a misspelt cue, attribute, theme or emphasis on any
   element, where Svelte checks nothing, and of `false`, which doesn't turn an attribute off. Production
