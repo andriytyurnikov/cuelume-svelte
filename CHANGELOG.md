@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 (unreleased)
+## 1.3.0 (2026-12-19)
 
 - `startMuted` keeps the site silent until the visitor turns sound on, which is then remembered.
 
