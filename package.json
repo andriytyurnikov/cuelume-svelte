@@ -13,11 +13,23 @@
 	"keywords": [
 		"svelte",
 		"sveltekit",
+		"svelte5",
+		"svelte-component",
 		"cuelume",
 		"sound",
+		"sounds",
+		"sound-effects",
+		"sfx",
 		"ui-sounds",
+		"interface-sounds",
+		"interaction-sounds",
+		"interaction-feedback",
+		"microinteractions",
+		"audio",
 		"web-audio",
-		"interaction-feedback"
+		"navigation",
+		"ui",
+		"ux"
 	],
 	"type": "module",
 	"files": [
