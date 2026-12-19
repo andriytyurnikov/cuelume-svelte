@@ -69,7 +69,8 @@
 		"test:e2e": "playwright test"
 	},
 	"dependencies": {
-		"cuelume": "^0.2.10"
+		"cuelume": "^0.2.10",
+		"esm-env": "^1.2.2"
 	},
 	"peerDependencies": {
 		"@sveltejs/kit": "^3.0.0",

@@ -36,7 +36,8 @@ type CueAttribute = SoundName | '' | true | null | undefined;
 
 /**
  * The attributes that make a control sound. Svelte's types for elements have them, which types the
- * components that pass attributes on. On an element itself, Svelte checks no `data-*` attribute.
+ * components that pass attributes on. On an element itself, Svelte checks no `data-*` attribute:
+ * `dev.js` does, in the browser.
  */
 export interface CuelumeAttributes {
 	/** Plays `tap` on a click. */

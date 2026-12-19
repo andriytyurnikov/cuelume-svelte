@@ -6,6 +6,7 @@
       "name": "cuelume-svelte",
       "dependencies": {
         "cuelume": "^0.2.10",
+        "esm-env": "^1.2.2",
       },
       "devDependencies": {
         "@eslint/compat": "^2.1.1",
@@ -33,8 +34,14 @@
       },
       "peerDependencies": {
         "@sveltejs/kit": "^3.0.0",
+        "@sveltejs/sv-utils": "^1.3.0",
+        "sv": "^1.11.0",
         "svelte": "^5.57.1",
       },
+      "optionalPeers": [
+        "@sveltejs/sv-utils",
+        "sv",
+      ],
     },
   },
   "packages": {

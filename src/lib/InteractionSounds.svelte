@@ -23,6 +23,8 @@
 <script>
 	import { onMount } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
+	import { DEV } from 'esm-env';
+	import { watchAttributes } from './dev.js';
 	import { navigationCue } from './navigation.js';
 	import { sound } from './sound.svelte.js';
 	import { bindControls, play, setVoice } from './voice.js';
@@ -37,6 +39,7 @@
 	onMount(() => {
 		sound.restore();
 		const unbind = bindControls();
+		const unwatch = DEV ? watchAttributes() : undefined;
 		// Audio warms up once the page has settled, not in the click that first sounds; and the
 		// visitor's first press, a click's length before its navigation, builds cuelume's output.
 		const idle = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 1000));
@@ -48,6 +51,7 @@
 			cancel(warming);
 			window.removeEventListener('pointerdown', press, true);
 			unbind();
+			unwatch?.();
 		};
 	});
 

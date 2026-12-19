@@ -65,8 +65,9 @@ The attributes are `data-cuelume-tap`, `-type`, `-select`, `-toggle`, `-open`, `
 or `strong`, and `data-cuelume-theme` changes the theme. Both also work from a parent element. To
 turn an attribute off, give it `undefined`: with `false` it still sounds.
 
-Svelte doesn't type-check these on an element, and a misspelt cue plays the attribute's own. So take the
-names from the table of cues below, and check them yourself.
+Svelte doesn't type-check these on an element, and a misspelt cue plays the attribute's own. Take the
+names from the table of cues below. If you can open the app in development, look for `[cuelume-svelte]`
+in the browser's console: it warns of every misspelt attribute, cue, theme and emphasis on the page.
 
 A dialog also closes without a click, on Escape. So mark the button that opens it, and play `close` from
 the dialog, not from the buttons in it:

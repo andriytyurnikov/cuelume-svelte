@@ -4,7 +4,8 @@
  * lacks can be found here. On the way, it fails if
  *  - the add-on doesn't load or run from the published package alone,
  *  - the types aren't what types.ts says,
- *  - an example in the README or the skill doesn't type-check and build, or
+ *  - an example in the README or the skill doesn't type-check and build,
+ *  - the production build has the checks of dev.js, or
  *  - an agent in the app wouldn't find the skill.
  */
 import { $ } from 'bun';
@@ -151,7 +152,28 @@ const tsc = await $`npx tsc --pretty false -p tsconfig.types.json`
 const errors = tsc.split('\n').filter((line) => /^(src|node_modules\/cuelume-svelte)\//.test(line));
 if (errors.length) throw new Error(`The published types have errors:\n${errors.join('\n')}`);
 
+// For consumer.spec.ts: what dev.js tells of, and an old name that it doesn't.
+await Bun.write(
+	route('misspelt/+page.svelte'),
+	`<script>
+	let late = $state(false);
+</script>
+
+<button data-cuelume-tap="sucess" onclick={() => (late = true)}>Save</button>
+<button data-cuelume-tap={false}>Quiet</button>
+<button data-cuelume-tpa>Other</button>
+<button data-cuelume-open="chime" data-cuelume-emphasis="loud">Old</button>
+{#if late}
+	<p data-cuelume-theme="glass">One</p>
+	<p data-cuelume-theme="glass">Two</p>
+{/if}
+`
+);
 await step('Building the app', $`npm run build`.cwd(app));
+for await (const script of new Bun.Glob('**/*.js').scan(join(app, '.svelte-kit/output/client'))) {
+	const text = await Bun.file(join(app, '.svelte-kit/output/client', script)).text();
+	if (text.includes('there is no such')) throw new Error(`The build has dev.js in it: ${script}`);
+}
 
 const intent = join(root, 'node_modules/@tanstack/intent/dist/cli.mjs');
 const loaded = await step(

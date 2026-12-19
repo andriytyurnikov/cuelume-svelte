@@ -18,6 +18,8 @@ Before a change is done: lint, check, `bun test`, `bun run test:e2e` and `bun ru
   level, and a test in `voice.spec.js` fails `bun run check` if an export goes missing.
 - `sv.js` is the add-on behind `npx sv add cuelume-svelte`. Svelte's CLI runs it without installing
   the package's dependencies, so it may import only `sv`, `@sveltejs/sv-utils` and Node's own modules.
+- `dev.js` warns of misspelt attributes in the browser's console, in development only. It may not warn of
+  anything cuelume plays, its deprecated names included, nor reach a production build.
 - `skills/cuelume-svelte/SKILL.md` is published too, for agents in the apps that use this. Change it
   with the README whenever a prop, an export or a cue changes. `skill.spec.js` fails if it leaves one
   out.

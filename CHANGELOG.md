@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (unreleased)
+
+- In development, the browser's console warns of a misspelt cue, attribute, theme or emphasis on any
+  element, where Svelte checks nothing, and of `false`, which doesn't turn an attribute off. Production
+  builds have none of it.
+
 ## 1.0.1 (2026-12-19)
 
 Corrects what 1.0.0 says of the typed attributes, in the README and the skill. They are checked on

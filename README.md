@@ -141,10 +141,14 @@ component's `navigate` function and its props.
 
 Cuelume's attributes are typed on your own components, those that take Svelte's `HTMLButtonAttributes`
 and the like, or `CuelumeAttributes` as below. There, editors suggest the cues, and a misspelt one is
-an error. Svelte checks no `data-*` attribute written on an element itself, so there a misspelt cue
-goes unnoticed and plays the attribute's own. `{'success' satisfies SoundName}` has it checked.
+an error.
 
-To turn an attribute off, give it `undefined`. With `false` the control still sounds.
+Svelte checks no `data-*` attribute written on an element itself, and a misspelt cue there plays the
+attribute's own. So while you develop, the browser's console warns of it, as of a misspelt attribute,
+theme or emphasis. Production builds have none of this.
+
+To turn an attribute off, give it `undefined`. With `false` the control still sounds, and the console
+says so.
 
 ```svelte
 <script lang="ts">
