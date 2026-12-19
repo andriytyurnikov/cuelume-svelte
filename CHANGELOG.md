@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1 (unreleased)
+## 1.0.1 (2026-12-19)
 
 Corrects what 1.0.0 says of the typed attributes, in the README and the skill. They are checked on
 components that take them, in spreads and in typed objects. They are not on an element itself, where

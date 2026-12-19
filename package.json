@@ -1,6 +1,6 @@
 {
 	"name": "cuelume-svelte",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Cuelume's interaction sounds for SvelteKit: one component in a layout, and a mute that is remembered",
 	"license": "MIT",
 	"author": "Andriy Tyurnikov (https://andriytyurnikov.me)",
