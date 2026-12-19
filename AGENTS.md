@@ -24,7 +24,7 @@ Before a change is done: lint, check, `bun test`, `bun run test:e2e` and `bun ru
 
 It is JavaScript with JSDoc types, not TypeScript. The types on npm are made from those comments, so
 they are documentation for users too. What JSDoc can't give is in `types.d.ts`: docs for each prop, and
-cuelume's attributes on Svelte's elements. `e2e/types.ts` says what TypeScript should accept and refuse.
+cuelume's attributes, which Svelte checks on components but not on elements. `e2e/types.ts` says what TypeScript should accept and refuse.
 
 ## Tests
 

@@ -34,7 +34,10 @@ export interface InteractionSoundsProps {
  */
 type CueAttribute = SoundName | '' | true | null | undefined;
 
-/** The attributes that make a control sound. They are on every element of Svelte's types. */
+/**
+ * The attributes that make a control sound. Svelte's types for elements have them, which types the
+ * components that pass attributes on. On an element itself, Svelte checks no `data-*` attribute.
+ */
 export interface CuelumeAttributes {
 	/** Plays `tap` on a click. */
 	'data-cuelume-tap'?: CueAttribute;

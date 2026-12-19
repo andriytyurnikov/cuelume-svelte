@@ -62,8 +62,11 @@ By hand, `npm install cuelume-svelte` and mount the component once, in the root 
 
 The attributes are `data-cuelume-tap`, `-type`, `-select`, `-toggle`, `-open`, `-close` and
 `-navigate`. A value plays another cue than the attribute's own. `data-cuelume-emphasis` is `subtle`
-or `strong`, and `data-cuelume-theme` changes the theme. Both also work from a parent element. Cue names
-are type-checked. To turn an attribute off, give it `undefined`: with `false` it still sounds.
+or `strong`, and `data-cuelume-theme` changes the theme. Both also work from a parent element. To
+turn an attribute off, give it `undefined`: with `false` it still sounds.
+
+Svelte doesn't type-check these on an element, and a misspelt cue plays the attribute's own. So take the
+names from the table of cues below, and check them yourself.
 
 A dialog also closes without a click, on Escape. So mark the button that opens it, and play `close` from
 the dialog, not from the buttons in it:

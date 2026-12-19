@@ -95,6 +95,44 @@ await step(
 	$`npm run check -- --fail-on-warnings`.cwd(app)
 );
 
+// In markup, the attributes are checked on a component but not on an element, as the README says.
+// Should Svelte start to, this fails, and the docs can promise more.
+await Bun.write(
+	join(app, 'src/lib/Button.svelte'),
+	`<script lang="ts">
+	import type { HTMLButtonAttributes } from 'svelte/elements';
+	let attributes: HTMLButtonAttributes = $props();
+</script>
+
+<button {...attributes}>Save</button>
+`
+);
+const markup = `<script lang="ts">
+	import type { SoundName } from 'cuelume-svelte';
+	import Button from './Button.svelte';
+</script>
+
+<Button data-cuelume-tap="success" />
+<Button data-cuelume-tap="sucess" /> <!-- error -->
+<Button data-cuelume-tap={false} /> <!-- error -->
+<button data-cuelume-tap={'sucess' satisfies SoundName}>Save</button> <!-- error -->
+<button data-cuelume-tap="sucess">Save</button>
+`;
+await Bun.write(join(app, 'src/lib/Markup.svelte'), markup);
+const found = await $`npx svelte-check --tsconfig ./tsconfig.json --output machine`
+	.cwd(app)
+	.quiet()
+	.nothrow()
+	.text();
+const wrong = [...found.matchAll(/ERROR "src\/lib\/Markup\.svelte" (\d+):/g)].map(
+	([, line]) => +line
+);
+const expected = markup.split('\n').flatMap((line, i) => (line.includes('error') ? [i + 1] : []));
+if (String(wrong) !== String(expected)) {
+	throw new Error(`Errors in markup on lines ${wrong}, not ${expected}:\n${markup}\n${found}`);
+}
+rmSync(join(app, 'src/lib/Markup.svelte'));
+
 // Apps skip the checking of libraries' own types, so an error in this package's would go unseen, and
 // leave an `any`. Other libraries' errors are theirs.
 await Bun.write(

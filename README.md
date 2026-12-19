@@ -136,12 +136,15 @@ moves:
 
 ### TypeScript
 
-Everything is typed, cuelume's attributes too: once the package is imported in your app, editors
-suggest the cues, and a misspelt one is an error in any element. To turn an attribute off, give it
-`undefined`. `false` is an error, as the control would still sound.
+Everything this package exports is typed. `Navigate` and `InteractionSoundsProps` are the types of the
+component's `navigate` function and its props.
 
-`Navigate` and `InteractionSoundsProps` are the types of the component's `navigate` function and its
-props. `CuelumeAttributes` has the attributes, for a component that passes them on:
+Cuelume's attributes are typed on your own components, those that take Svelte's `HTMLButtonAttributes`
+and the like, or `CuelumeAttributes` as below. There, editors suggest the cues, and a misspelt one is
+an error. Svelte checks no `data-*` attribute written on an element itself, so there a misspelt cue
+goes unnoticed and plays the attribute's own. `{'success' satisfies SoundName}` has it checked.
+
+To turn an attribute off, give it `undefined`. With `false` the control still sounds.
 
 ```svelte
 <script lang="ts">
