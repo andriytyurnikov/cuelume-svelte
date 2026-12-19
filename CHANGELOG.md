@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 (unreleased)
+
+- The console's warnings of misspelt attributes have the file and line. The same mistake on two lines is
+  now told of twice.
+
 ## 1.1.0 (2026-12-19)
 
 - In development, the browser's console warns of a misspelt cue, attribute, theme or emphasis on any

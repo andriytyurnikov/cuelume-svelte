@@ -144,8 +144,8 @@ and the like, or `CuelumeAttributes` as below. There, editors suggest the cues, 
 an error.
 
 Svelte checks no `data-*` attribute written on an element itself, and a misspelt cue there plays the
-attribute's own. So while you develop, the browser's console warns of it, as of a misspelt attribute,
-theme or emphasis. Production builds have none of this.
+attribute's own. So while you develop, the browser's console warns of it, with its file and line, as of
+a misspelt attribute, theme or emphasis. Production builds have none of this.
 
 To turn an attribute off, give it `undefined`. With `false` the control still sounds, and the console
 says so.

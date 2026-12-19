@@ -164,8 +164,11 @@ await Bun.write(
 <button data-cuelume-tpa>Other</button>
 <button data-cuelume-open="chime" data-cuelume-emphasis="loud">Old</button>
 {#if late}
-	<p data-cuelume-theme="glass">One</p>
-	<p data-cuelume-theme="glass">Two</p>
+	{#each ['One', 'Two'] as name (name)}
+		<p data-cuelume-theme="glass">{name}</p>
+	{/each}
+	<p data-cuelume-theme="glass">Three</p>
+	{@html '<p data-cuelume-theme="steel">Four</p>'}
 {/if}
 `
 );

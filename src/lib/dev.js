@@ -53,16 +53,27 @@ export function problem(name, value) {
 	return `${given}: there is no such cue, so this plays ${OWN[kind]}. There are ${names.join(', ')}.`;
 }
 
-/** Each problem is told of once, however many elements have it. @type {Set<string>} */
+/**
+ * Where an element is written, if known: `src/routes/+page.svelte:5 `. Svelte keeps this on the
+ * elements it makes, in development, for its own tools. Others, as in app.html, don't have it.
+ * @param {Element & { __svelte_meta?: { loc?: { file: string, line: number } } | null }} element
+ */
+function position({ __svelte_meta: meta }) {
+	return meta?.loc ? `${meta.loc.file}:${meta.loc.line} ` : '';
+}
+
+/** Each warning is given once, however many elements a line makes. @type {Set<string>} */
 const told = new Set();
 
 /** @param {Element} element */
 function check(element) {
 	for (const { name, value } of element.attributes) {
 		const found = name.startsWith(PREFIX) && problem(name, value);
-		if (!found || told.has(found)) continue;
-		told.add(found);
-		console.warn(`[cuelume-svelte] ${found}`, element);
+		if (!found) continue;
+		const warning = `[cuelume-svelte] ${position(element)}${found}`;
+		if (told.has(warning)) continue;
+		told.add(warning);
+		console.warn(warning, element);
 	}
 }
 
