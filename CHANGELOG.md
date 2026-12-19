@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.0 (unreleased)
+## 1.2.0 (2026-12-19)
 
 - The console's warnings of misspelt attributes have the file and line. The same mistake on two lines is
   now told of twice.
