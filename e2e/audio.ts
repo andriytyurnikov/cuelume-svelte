@@ -4,6 +4,8 @@ declare global {
 	interface Window {
 		/** Every gain set on the page's audio since `played` began: none when nothing has played. */
 		gains: number[];
+		/** The audio the page has made: cuelume's, and the one InteractionSounds warms up with. */
+		audio: AudioContext[];
 	}
 }
 
@@ -24,7 +26,16 @@ export const test = base.extend<{ context: BrowserContext }>({
 					value.set!.call(this, gain);
 				}
 			});
-			AudioContext.prototype.suspend = () => Promise.resolve();
+			window.audio = [];
+			window.AudioContext = class extends AudioContext {
+				constructor(options?: AudioContextOptions) {
+					super(options);
+					window.audio.push(this);
+				}
+				suspend() {
+					return Promise.resolve();
+				}
+			};
 		});
 		await use(context);
 	}
@@ -40,11 +51,19 @@ export async function played(page: Page, act: () => Promise<unknown>) {
 	return page.evaluate(() => window.gains);
 }
 
-/** Acts until a cue sounds: the app may not have started yet, nor audio. */
+/**
+ * Acts until a cue sounds: the app may not have started yet, nor audio. Audio has to be running
+ * beforehand, as building cuelume's output sets gains too, and starting takes a while on some
+ * machines. It never starts in Firefox on a machine without a sound device.
+ */
 export async function heard(page: Page, act: () => Promise<unknown>) {
 	let gains: number[] = [];
 	await expect(async () => {
+		const running = await page.evaluate(() =>
+			window.audio.some(({ state }) => state === 'running')
+		);
 		gains = await played(page, act);
+		expect(running, 'audio is running').toBe(true);
 		expect(gains).not.toEqual([]);
 	}).toPass();
 	return gains;
