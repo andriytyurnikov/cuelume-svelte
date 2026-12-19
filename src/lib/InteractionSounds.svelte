@@ -12,6 +12,9 @@
 	A choice made in one tab reaches the site's other open tabs at once. `sync={false}` opts out:
 	a tab then keeps the setting it opened with until it is changed there or reloaded.
 
+	`startMuted` keeps the site silent until the visitor turns sound on, which is then remembered. It
+	needs a button that calls `sound.toggle`, as nothing else turns sound on.
+
 	`theme` (default, mech, bubble or press) and `volume` (0 to 1) shape every cue while the layout
 	is up, and go back to cuelume's own when it unmounts. An element's data-cuelume-theme, or a
 	theme or volume from `navigate`, still applies to its own cues. `levels` multiplies the volume
@@ -32,12 +35,12 @@
 	/** @import { InteractionSoundsProps } from './types.js' */
 
 	/** @type {InteractionSoundsProps} */
-	let { navigate = true, sync = true, theme, volume, levels } = $props();
+	let { navigate = true, sync = true, startMuted = false, theme, volume, levels } = $props();
 
 	$effect(() => setVoice({ theme, volume, levels }));
 
 	onMount(() => {
-		sound.restore();
+		sound.restore(startMuted);
 		const unbind = bindControls();
 		const unwatch = DEV ? watchAttributes() : undefined;
 		// Audio warms up once the page has settled, not in the click that first sounds; and the

@@ -60,13 +60,14 @@ play('success');
 
 ### Props
 
-| Prop       | Default     | What it does                                                                                                                                |
-| ---------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `navigate` | `true`      | Plays `navigate` on client-side navigations. `false` turns it off. A function gets the navigation and returns the cue's options, or `null`. |
-| `theme`    | `'default'` | `default`, `mech`, `bubble` or `press`. An element's `data-cuelume-theme` still wins.                                                       |
-| `volume`   | `1`         | From 0 to 1, for every cue.                                                                                                                 |
-| `levels`   | none        | Multiplies the volume cue by cue: `{ navigate: 0.5, error: 1.5 }`. The product is at most 1, so leave room in `volume` for a level above 1. |
-| `sync`     | `true`      | Takes up a mute made in another tab of the site. With `false`, a tab keeps its setting until it is changed there or reloaded.               |
+| Prop         | Default     | What it does                                                                                                                                |
+| ------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `navigate`   | `true`      | Plays `navigate` on client-side navigations. `false` turns it off. A function gets the navigation and returns the cue's options, or `null`. |
+| `theme`      | `'default'` | `default`, `mech`, `bubble` or `press`. An element's `data-cuelume-theme` still wins.                                                       |
+| `volume`     | `1`         | From 0 to 1, for every cue.                                                                                                                 |
+| `levels`     | none        | Multiplies the volume cue by cue: `{ navigate: 0.5, error: 1.5 }`. The product is at most 1, so leave room in `volume` for a level above 1. |
+| `sync`       | `true`      | Takes up a mute made in another tab of the site. With `false`, a tab keeps its setting until it is changed there or reloaded.               |
+| `startMuted` | `false`     | Keeps the site silent until the visitor turns sound on, which is then remembered.                                                           |
 
 Theme, volume and levels last as long as the layout, and then go back to cuelume's own. So a section
 can sound its own way from a layout of its own, as long as only one `InteractionSounds` is
@@ -95,6 +96,10 @@ paint, set the attribute in `src/app.html`, and style the button by it:
 	}
 </script>
 ```
+
+To start muted instead, mount `<InteractionSounds startMuted />` and keep the button: nothing else
+turns sound on. Once the visitor does, `localStorage` has `on`. So in `src/app.html`, test for
+`!== 'on'` instead of `=== 'off'`.
 
 When a cue waits for something, such as a request, call `sound.prime()` in the click that starts
 it. Browsers let audio start only from a gesture, and would drop a first cue played later:

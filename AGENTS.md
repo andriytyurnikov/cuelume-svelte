@@ -12,7 +12,8 @@ Before a change is done: lint, check, `bun test`, `bun run test:e2e` and `bun ru
   listens on the document while events are captured. `e2e/levels.spec.ts` plays the real cuelume
   and fails if either changes, so run it on every cuelume update.
 - `sound.svelte.js` is the visitor's mute. Its `localStorage` key and `data-sound` attribute are
-  public: sites set the attribute from their own `app.html`, and visitors' choices are stored.
+  public: sites set the attribute from their own `app.html`, and visitors' choices are stored. `on` is
+  stored only under `startMuted`: elsewhere no entry means on, and sites may rely on that.
 - `navigation.js` decides which navigations sound. It is pure.
 - Never narrow cuelume. `index.js` exports all of it, the volume is touched only for a cue that has a
   level, and a test in `voice.spec.js` fails `bun run check` if an export goes missing.

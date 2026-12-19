@@ -9,6 +9,7 @@
 <nav>
 	<a href={resolve('/(sounding)')}>Cues</a>
 	<a href={resolve('/(sounding)/second')}>Second page</a>
+	<a href={resolve('/muted')}>Starts muted</a>
 	<a href={resolve('/silent')}>Outside the layout</a>
 </nav>
 

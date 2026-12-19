@@ -137,13 +137,18 @@ button's `tap`, and then `success` or `error`.
 
 ## Props of `InteractionSounds`
 
-| Prop       | Default     | What it does                                                                                      |
-| ---------- | ----------- | ------------------------------------------------------------------------------------------------- |
-| `navigate` | `true`      | `false` for silent navigations, or a function from the navigation to cue options, `null` for none |
-| `theme`    | `'default'` | `'default'`, `'mech'`, `'bubble'` or `'press'`                                                    |
-| `volume`   | `1`         | 0 to 1, for every cue                                                                             |
-| `levels`   | none        | Multiplies the volume cue by cue. The product is at most 1                                        |
-| `sync`     | `true`      | Takes up a mute made in another tab                                                               |
+| Prop         | Default     | What it does                                                                                      |
+| ------------ | ----------- | ------------------------------------------------------------------------------------------------- |
+| `navigate`   | `true`      | `false` for silent navigations, or a function from the navigation to cue options, `null` for none |
+| `theme`      | `'default'` | `'default'`, `'mech'`, `'bubble'` or `'press'`                                                    |
+| `volume`     | `1`         | 0 to 1, for every cue                                                                             |
+| `levels`     | none        | Multiplies the volume cue by cue. The product is at most 1                                        |
+| `sync`       | `true`      | Takes up a mute made in another tab                                                               |
+| `startMuted` | `false`     | Silent until the visitor turns sound on, which is then remembered                                 |
+
+With `startMuted`, the app needs the mute button: nothing else turns sound on. If `src/app.html` has the
+script that `sv add` puts there, change its `=== 'off'` to `!== 'on'`, so that the button is right from
+the first paint.
 
 To change only some moves, start from `navigationCue`, which is what `navigate={true}` uses: it gives
 the cue's options, or `null` for a navigation that should stay silent.
@@ -169,7 +174,8 @@ the others in layout groups beside it, not in the root layout above it.
 
 ## When a cue is silent
 
-1. `<html data-sound="off">` means the visitor muted it: `localStorage.sound` is `off`.
+1. `<html data-sound="off">` means it is muted: by the visitor if `localStorage.sound` is `off`, or by
+   `startMuted` if there is no choice yet.
 2. No gesture yet on this page. Browsers block audio until a click or a key press.
 3. It played after an `await`, without `sound.prime()` in the click.
 4. The control is outside every layout that mounts `InteractionSounds`.

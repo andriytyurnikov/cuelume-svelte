@@ -1,8 +1,9 @@
 /*
  * The visitor's sound preference, kept for cuelume, which stores nothing itself.
  *
- * Sound is on until the visitor mutes it. The choice lives in localStorage under `sound`
- * ('off' when muted) and on <html data-sound="off">, which an app's app.html can also set
+ * Sound is on until the visitor mutes it, or off until they turn it on where the layout starts
+ * muted. The choice lives in localStorage under `sound` ('off' when muted, 'on' only where that
+ * isn't the start) and on <html data-sound="off">, which an app's app.html can also set
  * before the first paint (README), so a muted toggle never flashes its "on" state. Turning
  * sound on starts audio inside that same click, as browsers require, and answers with the
  * toggle cue; muting is silent at once.
@@ -13,6 +14,9 @@ import { play } from './voice.js';
 const KEY = 'sound';
 
 let enabled = $state(true);
+
+/** Whether a visitor who hasn't chosen hears nothing: the layout's `startMuted`. */
+let startMuted = false;
 
 /** @param {boolean} value */
 function apply(value) {
@@ -28,15 +32,19 @@ export const sound = {
 		return enabled;
 	},
 
-	/** Read the stored choice. Call in the browser, on mount. */
-	restore() {
+	/**
+	 * Read the stored choice. Call in the browser, on mount.
+	 * @param {boolean} [muted] how to start without one: as last time, if left out
+	 */
+	restore(muted = startMuted) {
+		startMuted = muted;
 		let stored = null;
 		try {
 			stored = localStorage.getItem(KEY);
 		} catch {
 			// storage refused (private mode, a sandboxed frame): keep the default
 		}
-		apply(stored !== 'off');
+		apply(stored === 'on' || (stored !== 'off' && !startMuted));
 	},
 
 	/**
@@ -56,8 +64,8 @@ export const sound = {
 		const value = !enabled;
 		apply(value);
 		try {
-			if (value) localStorage.removeItem(KEY);
-			else localStorage.setItem(KEY, 'off');
+			if (value && !startMuted) localStorage.removeItem(KEY);
+			else localStorage.setItem(KEY, value ? 'on' : 'off');
 		} catch {
 			// not remembered, but applied for this visit
 		}

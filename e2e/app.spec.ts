@@ -94,3 +94,42 @@ test('a mute reaches the other open tabs, except one that opted out', async ({ c
 	await sound(there).click();
 	await expect(sound(here)).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('a layout that starts muted is silent until the visitor turns sound on', async ({ page }) => {
+	await page.goto('/muted', { waitUntil: 'networkidle' });
+	await expect(sound(page)).toHaveAttribute('aria-pressed', 'false');
+	await expect(page.locator('html')).toHaveAttribute('data-sound', 'off');
+	// Nothing can have sounded: a press starts audio when sound is on, and here it made none.
+	await save(page).click();
+	expect(await page.evaluate(() => window.audio.length)).toBe(0);
+
+	// The other layout still starts with sound.
+	await page.getByRole('link', { name: 'Cues' }).click();
+	await expect(sound(page)).toHaveAttribute('aria-pressed', 'true');
+	await page.goBack();
+	await expect(sound(page)).toHaveAttribute('aria-pressed', 'false');
+
+	await sound(page).click();
+	await heard(page, () => save(page).click());
+	await page.reload({ waitUntil: 'networkidle' });
+	await heard(page, () => save(page).click());
+	await expect(page.locator('html')).not.toHaveAttribute('data-sound');
+
+	await sound(page).click();
+	await page.reload({ waitUntil: 'networkidle' });
+	await expect(sound(page)).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('a tab that starts muted follows the others, and is muted again without a choice', async ({
+	context
+}) => {
+	const [here, there] = await Promise.all([1, 2].map(() => context.newPage()));
+	for (const page of [there, here]) {
+		await page.goto('/muted', { waitUntil: 'networkidle' });
+		await expect(sound(page)).toHaveAttribute('aria-pressed', 'false');
+	}
+	await sound(here).click();
+	await expect(sound(there)).toHaveAttribute('aria-pressed', 'true');
+	await here.evaluate(() => localStorage.clear());
+	await expect(sound(there)).toHaveAttribute('aria-pressed', 'false');
+});

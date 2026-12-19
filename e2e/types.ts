@@ -19,6 +19,7 @@ import type { HTMLButtonAttributes, SVGAttributes } from 'svelte/elements';
 export const props: InteractionSoundsProps = {
 	navigate: (navigation) => navigation.to && { emphasis: 'subtle', direction: 'back' },
 	sync: false,
+	startMuted: true,
 	theme: 'mech' satisfies ThemeName,
 	volume: 0.5,
 	levels: { navigate: 0.5, error: 1.5 }

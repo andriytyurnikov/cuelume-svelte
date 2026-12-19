@@ -17,6 +17,12 @@ export interface InteractionSoundsProps {
 	navigate?: boolean | Navigate;
 	/** Takes up a mute made in another tab of the site. @default true */
 	sync?: boolean;
+	/**
+	 * Keeps the site silent until the visitor turns sound on, which is then remembered. Give them a
+	 * button that calls `sound.toggle`: nothing else turns it on.
+	 * @default false
+	 */
+	startMuted?: boolean;
 	/** The material of every cue. An element's `data-cuelume-theme` still wins. @default 'default' */
 	theme?: ThemeName;
 	/** From 0 to 1, for every cue. @default 1 */
