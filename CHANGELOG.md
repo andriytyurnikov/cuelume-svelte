@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 1.0.0 (2026-12-19)
+
+The first stable version: from here on, a breaking change means a new major version.
 
 - `npx sv add cuelume-svelte` sets the package up with Svelte's CLI: it mounts `InteractionSounds` in
   the root layout, and adds a mute button if wanted.
