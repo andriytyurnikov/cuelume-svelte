@@ -1,6 +1,6 @@
 name: CI
 
-# Runs on pull requests and pushes to main, and before a release.
+# Runs on pull requests and pushes to main, and before a release of a commit it hasn't passed on.
 
 on:
   push:

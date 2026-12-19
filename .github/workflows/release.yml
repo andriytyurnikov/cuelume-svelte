@@ -17,8 +17,30 @@ concurrency:
   group: release
   cancel-in-progress: false
 
+# A job that needs a skipped one, even through another, is skipped too unless its `if` says otherwise.
+# So once `ci` may be skipped, `publish` and `notes` each say what they go by.
 jobs:
+  # CI has usually passed on this very commit, when it was pushed to main. Then it isn't run again.
+  tested:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      passed: ${{ steps.main.outputs.passed }}
+    steps:
+      - id: main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs="repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs"
+          passed=$(gh api "$runs?head_sha=$GITHUB_SHA&branch=main&event=push&status=success" --jq '.total_count > 0')
+          echo "passed=$passed" | tee -a "$GITHUB_OUTPUT"
+
+  # Also when `tested` fails: not knowing is no reason to skip the tests.
   ci:
+    needs: tested
+    if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
     uses: ./.github/workflows/ci.yml
 
   pack:
@@ -46,7 +68,8 @@ jobs:
           if-no-files-found: error
 
   publish:
-    needs: [ci, pack]
+    needs: [tested, ci, pack]
+    if: ${{ !cancelled() && needs.pack.result == 'success' && (needs.ci.result == 'success' || needs.tested.outputs.passed == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: npm
@@ -68,6 +91,7 @@ jobs:
 
   notes:
     needs: publish
+    if: ${{ !cancelled() && needs.publish.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
