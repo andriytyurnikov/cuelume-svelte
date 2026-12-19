@@ -27,15 +27,9 @@
 	import { sound } from './sound.svelte.js';
 	import { bindControls, play, setVoice } from './voice.js';
 
-	/**
-	 * @type {{
-	 *   navigate?: boolean | ((navigation: import('$app/navigation').BeforeNavigate) => import('cuelume').PlayOptions | null),
-	 *   sync?: boolean,
-	 *   theme?: import('cuelume').ThemeName,
-	 *   volume?: number,
-	 *   levels?: import('./voice.js').Voice['levels']
-	 * }}
-	 */
+	/** @import { InteractionSoundsProps } from './types.js' */
+
+	/** @type {InteractionSoundsProps} */
 	let { navigate = true, sync = true, theme, volume, levels } = $props();
 
 	$effect(() => setVoice({ theme, volume, levels }));

@@ -11,3 +11,6 @@ export { sound } from './sound.svelte.js';
 export { play, press, setVolume } from './voice.js';
 
 /** @typedef {import('./voice.js').Voice} Voice */
+/** @typedef {import('./types.js').Navigate} Navigate */
+/** @typedef {import('./types.js').InteractionSoundsProps} InteractionSoundsProps */
+/** @typedef {import('./types.js').CuelumeAttributes} CuelumeAttributes */

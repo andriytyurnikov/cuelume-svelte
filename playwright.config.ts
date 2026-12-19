@@ -3,6 +3,10 @@ import { defineConfig, devices } from '@playwright/test';
 // A port of its own, so a preview of another project is never tested by mistake.
 // (Not 4190: browsers block it.)
 const PORT = 4191;
+const CONSUMER_PORT = 4192;
+
+/** The app of e2e/consumer.ts, which has this package from its tarball. */
+export const CONSUMER = `http://localhost:${CONSUMER_PORT}`;
 
 export default defineConfig({
 	testDir: './e2e',
@@ -17,9 +21,18 @@ export default defineConfig({
 		{ name: 'webkit', use: { ...devices['Desktop Safari'] } },
 		{ name: 'firefox', use: { ...devices['Desktop Firefox'] } }
 	],
-	webServer: {
-		command: `bun run build && bun run preview --port ${PORT} --strictPort`,
-		url: `http://localhost:${PORT}`,
-		reuseExistingServer: false
-	}
+	// Started one after the other: both begin by building in this repo.
+	webServer: [
+		{
+			command: `bun e2e/consumer.ts --port ${CONSUMER_PORT} --strictPort`,
+			url: CONSUMER,
+			timeout: 180_000,
+			reuseExistingServer: false
+		},
+		{
+			command: `bun run build && bun run preview --port ${PORT} --strictPort`,
+			url: `http://localhost:${PORT}`,
+			reuseExistingServer: false
+		}
+	]
 });

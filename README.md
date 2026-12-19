@@ -1,5 +1,10 @@
 # cuelume-svelte
 
+[![npm](https://img.shields.io/npm/v/cuelume-svelte)](https://www.npmjs.com/package/cuelume-svelte)
+[![CI](https://github.com/andriytyurnikov/cuelume-svelte/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/andriytyurnikov/cuelume-svelte/actions/workflows/ci.yml)
+[![Types](https://img.shields.io/npm/types/cuelume-svelte)](#typescript)
+[![Licence](https://img.shields.io/npm/l/cuelume-svelte)](LICENSE)
+
 [Cuelume](https://github.com/danielwh2/cuelume)'s interaction sounds for SvelteKit. Cuelume plays the
 sounds. This adds what it leaves to the app: one component in a layout, a sound on every
 navigation, a mute that is remembered, and a loudness for each cue.
@@ -9,8 +14,12 @@ Cuelume is by Daniel Belyi. This package is a separate project, not an official 
 ## Install
 
 ```bash
-npm install cuelume-svelte
+npx sv add cuelume-svelte
 ```
+
+[Svelte's CLI](https://svelte.dev/docs/cli/sv-add) installs the package, mounts it in your root
+layout, and adds a mute button if you want one. Or run `npm install cuelume-svelte` and mount it
+yourself, as below.
 
 It needs SvelteKit 3 and Svelte 5, and brings cuelume with it.
 
@@ -91,7 +100,10 @@ When a cue waits for something, such as a request, call `sound.prime()` in the c
 it. Browsers let audio start only from a gesture, and would drop a first cue played later:
 
 ```js
-async function copy() {
+import { play, sound } from 'cuelume-svelte';
+
+/** @param {string} text */
+export async function copy(text) {
 	sound.prime();
 	await navigator.clipboard.writeText(text);
 	play('success');
@@ -111,15 +123,47 @@ moves:
 ```svelte
 <script>
 	import { InteractionSounds, navigationCue } from 'cuelume-svelte';
-
-	/** Going into a document is a bigger step than going along the list. */
-	const navigate = (navigation) => {
-		const cue = navigationCue(navigation);
-		return cue && navigation.to.route.id === '/docs/[id]' ? { ...cue, emphasis: 'strong' } : cue;
-	};
 </script>
 
-<InteractionSounds {navigate} />
+<!-- Going into a document is a bigger step than going along the list. -->
+<InteractionSounds
+	navigate={(navigation) => {
+		const cue = navigationCue(navigation);
+		return cue && navigation.to?.route.id === '/docs/[id]' ? { ...cue, emphasis: 'strong' } : cue;
+	}}
+/>
+```
+
+### TypeScript
+
+Everything is typed, cuelume's attributes too: once the package is imported in your app, editors
+suggest the cues, and a misspelt one is an error in any element. To turn an attribute off, give it
+`undefined`. `false` is an error, as the control would still sound.
+
+`Navigate` and `InteractionSoundsProps` are the types of the component's `navigate` function and its
+props. `CuelumeAttributes` has the attributes, for a component that passes them on:
+
+```svelte
+<script lang="ts">
+	import type { CuelumeAttributes } from 'cuelume-svelte';
+	import type { Snippet } from 'svelte';
+
+	type Props = CuelumeAttributes & { children: Snippet; silent?: boolean };
+	let { children, silent = false, ...attributes }: Props = $props();
+</script>
+
+<button data-cuelume-tap={silent ? undefined : 'tap'} {...attributes}>{@render children()}</button>
+```
+
+### For coding agents
+
+The package has a [skill](skills/cuelume-svelte/SKILL.md) that tells an agent how to set it up, which
+cue to use for what, and why a cue may be silent. It comes with the version you have installed. To
+have your agent find it, and those of your other packages, run
+[TanStack Intent](https://tanstack.com/intent) once in your project. It asks which packages to trust:
+
+```bash
+npx @tanstack/intent@latest install
 ```
 
 ## Develop
@@ -130,7 +174,7 @@ bun run dev        # a page to try every cue on
 bun run lint
 bun run check      # types
 bun test
-bun run test:e2e   # builds that page, then Chromium, WebKit and Firefox
+bun run test:e2e   # that page, and a new app with the package, in Chromium, WebKit and Firefox
 bun run prepack    # dist/, as npm gets it
 ```
 
